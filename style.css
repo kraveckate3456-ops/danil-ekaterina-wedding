@@ -1,0 +1,141 @@
+@font-face {
+  font-family: Inter;
+  src: url("./fonts/InterVariable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+.wedding-gallery {
+  --ink: #111111;
+  --secondary: #777777;
+  --line: #e5e5e5;
+  --white: #ffffff;
+  margin: 0;
+  background: var(--white);
+  color: var(--ink);
+  font: 400 14px/1.5 Inter, sans-serif;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wedding-gallery *, .wedding-gallery *::before { box-sizing: border-box; }
+.wedding-gallery [hidden] { display: none !important; }
+.wedding-gallery :is(h1, h2, p, figure) { margin: 0; }
+.wedding-gallery :is(button, input, select) { font: inherit; color: inherit; }
+.wedding-gallery button { cursor: pointer; }
+.wedding-gallery button:disabled { cursor: default; opacity: .48; }
+.wedding-gallery a { color: inherit; }
+.wedding-gallery :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.wedding-gallery svg { display: block; width: 18px; height: 18px; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linecap: round; stroke-linejoin: round; }
+.wedding-gallery .sr-only, .wedding-gallery .skip:not(:focus) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.wedding-gallery .skip:focus { position: absolute; z-index: 3; top: 12px; left: 12px; background: var(--white); padding: 8px; }
+
+.wedding-gallery .shell { max-width: 1600px; margin-inline: auto; width: calc(100% - clamp(40px, 10.25vw, 154px)); }
+.wedding-gallery .masthead { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; padding-block: 51px 38px; }
+.wedding-gallery .masthead-label { color: var(--secondary); font-size: 15px; margin-bottom: 10px; }
+.wedding-gallery h1 { font-size: 48px; font-weight: 500; letter-spacing: -.05em; line-height: 1.12; }
+.wedding-gallery .masthead time { color: var(--secondary); font-size: 15px; padding-bottom: 3px; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+
+.wedding-gallery .categories { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 6px; border-block: 1px solid var(--line); padding-block: 12px; }
+.wedding-gallery .category-group { display: flex; flex-wrap: wrap; gap: inherit; }
+.wedding-gallery .selection-group { margin-left: auto; }
+.wedding-gallery .tab { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 11px; border: 1px solid transparent; background: var(--white); white-space: nowrap; text-align: left; }
+.wedding-gallery .tab small { color: var(--secondary); font-size: 12px; font-variant-numeric: tabular-nums; }
+.wedding-gallery .tab svg { width: 15px; height: 15px; }
+.wedding-gallery .tab:hover:not([aria-pressed="true"]) { border-color: var(--line); }
+.wedding-gallery .tab[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--white); }
+.wedding-gallery .tab[aria-pressed="true"] small { color: var(--white); }
+.wedding-gallery .subcategories { display: flex; flex-wrap: wrap; gap: 6px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.wedding-gallery .subcategories .tab { border-color: var(--line); }
+.wedding-gallery .subcategories .tab[aria-pressed="true"] { border-color: var(--ink); }
+
+.wedding-gallery .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding-block: 30px 19px; }
+.wedding-gallery .section-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; }
+.wedding-gallery h2 { font-weight: 500; letter-spacing: -.045em; font-size: 26px; line-height: 1.25; }
+.wedding-gallery .collection-count, .wedding-gallery .collection-hint { color: var(--secondary); }
+.wedding-gallery .collection-hint { margin-top: 7px; max-width: 48ch; }
+.wedding-gallery .toolbar-actions, .wedding-gallery .grid-size { display: flex; align-items: center; gap: 10px; }
+.wedding-gallery .toolbar-actions { flex-wrap: wrap; justify-content: flex-end; gap: 10px 12px; }
+.wedding-gallery .grid-size { margin-right: 4px; white-space: nowrap; }
+.wedding-gallery .grid-size svg { width: 16px; height: 16px; }
+.wedding-gallery .grid-size input { margin: 0; width: clamp(72px, 8vw, 118px); accent-color: var(--ink); cursor: ew-resize; }
+.wedding-gallery .button { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 42px; padding: 8px 13px; border: 1px solid var(--line); text-decoration: none; white-space: nowrap; background: var(--white); color: var(--ink); }
+.wedding-gallery .button:hover:not(:disabled) { border-color: var(--ink); }
+.wedding-gallery .button.primary { border-color: var(--ink); background: var(--ink); color: var(--white); }
+.wedding-gallery .button.primary:focus-visible { outline-color: var(--ink); }
+
+.wedding-gallery .grid { display: grid; grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr)); gap: 21px 14px; }
+.wedding-gallery .card { position: relative; content-visibility: auto; contain-intrinsic-block-size: auto var(--card-height, 245px); }
+.wedding-gallery .photo-button { display: grid; place-items: center; width: 100%; aspect-ratio: 16/9; padding: 0; border: 0; background: #f5f5f5; }
+.wedding-gallery .photo-button img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: contain; }
+.wedding-gallery .card-caption { display: flex; min-height: 42px; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); padding-left: 1px; gap: 4px; }
+.wedding-gallery .card-category { color: var(--secondary); font-size: 12px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.wedding-gallery .card-actions, .wedding-gallery .viewer-selection, .wedding-gallery .viewer-files { display: flex; align-items: center; gap: 2px; }
+.wedding-gallery .icon-button { display: inline-grid; place-items: center; width: 36px; height: 36px; background: var(--white); border: 1px solid transparent; color: var(--ink); padding: 0; text-decoration: none; flex: 0 0 auto; }
+.wedding-gallery .icon-button:hover:not(:disabled) { border-color: var(--line); }
+.wedding-gallery .icon-button[data-action="favorite"] svg, .wedding-gallery #viewer-favorite svg { width: 17px; height: 17px; }
+.wedding-gallery [aria-pressed="true"][data-action="favorite"] svg, .wedding-gallery #viewer-favorite[aria-pressed="true"] svg { fill: currentColor; }
+.wedding-gallery .load-more { display: flex; margin: 24px auto 30px; }
+.wedding-gallery main { padding-bottom: 54px; }
+.wedding-gallery .empty { border-block: 1px solid var(--line); min-height: 240px; padding: 30px 20px; display: grid; place-content: center; justify-items: center; gap: 14px; text-align: center; color: var(--secondary); }
+.wedding-gallery .notice { position: fixed; bottom: 18px; left: 50%; z-index: 4; width: max-content; max-width: calc(100% - 32px); transform: translateX(-50%); background: var(--ink); color: var(--white); padding: 10px 16px; text-align: center; }
+
+.wedding-gallery:has(.viewer[open]) { overflow: hidden; }
+.wedding-gallery .viewer { width: 100%; max-width: none; height: 100%; max-height: none; margin: 0; padding: 0; border: 0; background: var(--white); color: var(--ink); }
+.wedding-gallery .viewer[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto auto; }
+.wedding-gallery .viewer::backdrop { background: var(--white); }
+.wedding-gallery .viewer-top, .wedding-gallery .viewer-bottom { padding: 12px clamp(14px, 4vw, 56px); display: flex; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.wedding-gallery .viewer-top { border-bottom: 1px solid var(--line); }
+.wedding-gallery .viewer-top > div { min-width: 0; }
+.wedding-gallery .viewer-name { overflow-wrap: anywhere; font-weight: 500; }
+.wedding-gallery .viewer-position { color: var(--secondary); font-variant-numeric: tabular-nums; font-size: 13px; }
+.wedding-gallery .viewer-bottom { border-top: 1px solid var(--line); flex-wrap: wrap; }
+.wedding-gallery .viewer-selection, .wedding-gallery .viewer-files { gap: 7px; flex-wrap: wrap; }
+.wedding-gallery .viewer-stage { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; min-height: 0; gap: clamp(5px, 1.5vw, 22px); padding: 14px clamp(8px, 3vw, 40px); }
+.wedding-gallery .viewer-stage .viewer-arrow { width: 44px; height: 44px; border-color: var(--line); }
+.wedding-gallery .viewer-photos { position: relative; width: 100%; height: 100%; min-height: 0; touch-action: pan-y; }
+.wedding-gallery .viewer-photos img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.wedding-gallery .viewer-photos #viewer-original { position: absolute; inset: 0; }
+.wedding-gallery .viewer-reason { color: var(--secondary); padding: 0 clamp(14px, 4vw, 56px) 10px; }
+.wedding-gallery .viewer select { border: 1px solid var(--line); min-height: 42px; max-width: min(52vw, 270px); padding: 8px 26px 8px 11px; appearance: none; background: var(--white); }
+.wedding-gallery .select-wrap { position: relative; }
+.wedding-gallery .select-wrap svg { position: absolute; right: 7px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; pointer-events: none; }
+
+@media (max-width: 1350px) {
+  .wedding-gallery .categories .tab { padding-inline: 8px; }
+}
+@media (max-width: 1450px) {
+  .wedding-gallery .selection-group { margin-left: 0; }
+}
+@media (max-width: 760px) {
+  .wedding-gallery .masthead { padding-block: 37px 25px; }
+  .wedding-gallery .toolbar { align-items: flex-start; flex-direction: column; gap: 13px; padding-block: 23px 15px; }
+  .wedding-gallery .toolbar-actions { justify-content: flex-start; width: 100%; }
+  .wedding-gallery .categories { gap: 4px; padding-block: 9px; }
+  .wedding-gallery .subcategories { gap: 4px; }
+  .wedding-gallery .tab { gap: 6px; padding-inline: 8px; min-height: 37px; }
+  .wedding-gallery .card-category { font-size: 11px; }
+}
+@media (max-width: 520px) {
+  .wedding-gallery .shell { width: calc(100% - 32px); }
+  .wedding-gallery .masthead { display: block; }
+  .wedding-gallery h1 { font-size: clamp(36px, 9.3vw, 48px); line-height: 1.1; }
+  .wedding-gallery .masthead-label { font-size: 14px; margin-bottom: 7px; }
+  .wedding-gallery .masthead time { display: inline-block; font-size: 14px; margin-top: 9px; }
+  .wedding-gallery .grid { gap: 15px 9px; }
+  .wedding-gallery .toolbar-actions { gap: 8px; justify-content: space-between; }
+  .wedding-gallery .grid[data-dense="true"] .card-caption { flex-wrap: wrap; }
+  .wedding-gallery .grid[data-dense="true"] .card-category { width: 100%; padding-top: 6px; }
+  .wedding-gallery .grid[data-dense="true"] .card-actions { margin-left: auto; }
+  .wedding-gallery .viewer-stage { position: relative; grid-template-columns: 1fr; padding: 8px; }
+  .wedding-gallery .viewer-arrow { position: absolute; left: 8px; z-index: 1; align-self: end; bottom: 14px; }
+  .wedding-gallery .viewer-arrow:last-child { left: auto; right: 8px; }
+  .wedding-gallery .viewer-photos { margin-bottom: 54px; height: calc(100% - 54px); }
+}

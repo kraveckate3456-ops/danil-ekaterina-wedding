@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noimageindex">
+  <title>Фото со свадьбы — Данила и Екатерина</title>
+  <link rel="icon" href="./icons.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./gallery.js"></script>
+</head>
+<body class="wedding-gallery">
+  <a class="skip" href="#collection-title">К фотографиям</a>
+  <header class="masthead shell">
+    <div><p class="masthead-label">Фото со свадьбы</p><h1>Данила и Екатерина</h1></div>
+    <time datetime="2026-08-07">7 августа 2026 года</time>
+  </header>
+  <main class="shell">
+    <nav id="categories" class="categories" aria-label="Разделы галереи"></nav>
+    <section aria-labelledby="collection-title">
+      <nav id="preparation-filters" class="subcategories" aria-label="Фильтры раздела «Сборы»" hidden></nav>
+      <nav id="restaurant-filters" class="subcategories" aria-label="Фильтры ресторана" hidden></nav>
+      <div class="toolbar">
+        <div class="section-title">
+          <h2 id="collection-title" tabindex="-1">Все фотографии</h2>
+          <span id="collection-count" class="collection-count" aria-live="polite"></span>
+        </div>
+        <div class="toolbar-actions">
+          <label class="grid-size" for="grid-size">
+            <svg aria-hidden="true"><use href="./icons.svg#grid"/></svg>
+            <span>Размер</span>
+            <input id="grid-size" type="range" min="150" max="640" step="10" value="350" aria-label="Размер фотографий">
+          </label>
+          <a id="download-all" class="button primary" href="https://github.com/kraveckate3456-ops/wedding-gallery-8cf569afbb1d/releases/download/wedding-photos/wedding-photos.zip" title="ZIP с 590 оригиналами, 648 МБ">
+            <svg aria-hidden="true"><use href="./icons.svg#download"/></svg>Скачать всё
+          </a>
+        </div>
+      </div>
+      <div id="grid" class="grid" aria-label="Фотографии"></div>
+      <p id="empty" class="empty" role="status" hidden></p>
+      <button id="load-more" type="button" class="button load-more" hidden>Показать ещё</button>
+    </section>
+  </main>
+  <dialog id="viewer" class="viewer" aria-labelledby="viewer-name">
+    <div class="viewer-top">
+      <div><p id="viewer-name" class="viewer-name"></p><p id="viewer-position" class="viewer-position" aria-live="polite"></p></div>
+      <button class="icon-button" id="close-viewer" type="button" aria-label="Закрыть просмотр" autofocus>
+        <svg aria-hidden="true"><use href="./icons.svg#close"/></svg>
+      </button>
+    </div>
+    <div class="viewer-stage">
+      <button type="button" id="previous" class="icon-button viewer-arrow" aria-label="Предыдущая фотография">
+        <svg aria-hidden="true"><use href="./icons.svg#left"/></svg>
+      </button>
+      <div id="viewer-photos" class="viewer-photos">
+        <img id="viewer-preview" alt="" draggable="false">
+        <img id="viewer-original" alt="" draggable="false" hidden>
+      </div>
+      <button type="button" id="next" class="icon-button viewer-arrow" aria-label="Следующая фотография">
+        <svg aria-hidden="true"><use href="./icons.svg#right"/></svg>
+      </button>
+    </div>
+    <div class="viewer-bottom">
+      <p id="viewer-category"></p>
+      <div class="viewer-files">
+        <a id="open-original" class="button" target="_blank" rel="noopener">Открыть оригинал</a>
+        <a id="viewer-download" class="button primary" download>
+          <svg aria-hidden="true"><use href="./icons.svg#download"/></svg>Скачать фото
+        </a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
