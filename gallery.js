@@ -21,6 +21,8 @@ const loadMore = find('load-more');
 const viewer = find('viewer');
 const viewerPreview = find('viewer-preview');
 const viewerOriginal = find('viewer-original');
+const openOriginal = find('open-original');
+const originalPhotos = 'https://raw.githubusercontent.com/kraveckate3456-ops/danil-ekaterina-wedding/408324090011de0da8dbd630343783ec9052a0f2/photos';
 const pageSize = 36;
 let visible = [];
 let shown = 0;
@@ -49,13 +51,42 @@ function layout() {
   grid.style.setProperty('--card-height', `${Math.ceil(width * 9 / 16) + 52}px`);
 }
 
-function original(photo) {
-  return `./photos/${photo.id}.jpg`;
+function photoFile(photo) {
+  const path = `./photos/${photo.id}.jpg`;
+  return photo.iphoneCompatible ? `${path}?v=iphone-1` : path;
 }
 
 function downloadLink(link, photo) {
-  link.href = original(photo);
-  link.download = photo.name;
+  link.href = photoFile(photo);
+  link.download = photo.iphoneCompatible ? photo.name.replace(/\.(?=.*\.)/g, '-') : photo.name;
+  if (link.classList.contains('icon-button')) {
+    const label = photo.iphoneCompatible ? 'Скачать фото' : 'Скачать оригинал';
+    link.setAttribute('aria-label', label);
+    link.title = label;
+  }
+}
+
+async function downloadOriginal(event) {
+  const filename = openOriginal.dataset.downloadName;
+  if (!filename || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const url = openOriginal.href;
+  try {
+    const response = await fetch(url);
+    if (!response.ok || response.headers.get('Content-Type')?.split(';')[0] !== 'image/jpeg') {
+      throw new Error('original unavailable');
+    }
+    const objectUrl = URL.createObjectURL(await response.blob());
+    const link = document.createElement('a');
+    link.href = objectUrl;
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(objectUrl), 30_000);
+  } catch {
+    location.assign(url);
+  }
 }
 
 function addBatch() {
@@ -85,11 +116,19 @@ function showPhoto(index) {
   const photo = visible[index];
   viewerPreview.src = `./thumbs/${photo.id}.jpg`;
   viewerOriginal.hidden = true;
-  viewerOriginal.src = original(photo);
+  viewerOriginal.src = photoFile(photo);
   find('viewer-name').textContent = photo.name;
   find('viewer-position').textContent = `${position + 1} из ${visible.length}`;
   find('viewer-category').textContent = labels.get(photo.category);
-  find('open-original').href = original(photo);
+  if (photo.iphoneCompatible) {
+    openOriginal.href = `${originalPhotos}/${photo.id}.jpg`;
+    openOriginal.textContent = 'Скачать оригинал';
+    openOriginal.dataset.downloadName = photo.name;
+  } else {
+    openOriginal.href = photoFile(photo);
+    openOriginal.textContent = 'Открыть оригинал';
+    delete openOriginal.dataset.downloadName;
+  }
   const download = find('viewer-download');
   downloadLink(download, photo);
   find('previous').disabled = position === 0;
@@ -120,7 +159,7 @@ function updateTabs(navigation, active) {
 async function start() {
   let photos;
   try {
-    const response = await fetch('./catalog.json');
+    const response = await fetch('./catalog.json?v=iphone-1');
     if (!response.ok) throw new Error('catalog');
     photos = await response.json();
   } catch {
@@ -169,6 +208,7 @@ async function start() {
   find('previous').addEventListener('click', () => showPhoto(position - 1));
   find('next').addEventListener('click', () => showPhoto(position + 1));
   find('close-viewer').addEventListener('click', () => viewer.close());
+  openOriginal.addEventListener('click', downloadOriginal);
   viewerOriginal.addEventListener('load', () => { viewerOriginal.hidden = false; });
   viewer.addEventListener('close', () => {
     viewerPreview.removeAttribute('src');
